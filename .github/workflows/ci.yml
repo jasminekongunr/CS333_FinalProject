@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -33,10 +34,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.10"
 
@@ -58,5 +59,21 @@ jobs:
       - name: Run integration tests
         run: |
           python -m unittest discover -s integration_tests -v
+          
       - name: Build Docker image
         run: docker build -t fashion-app .
+        
+      - name: Deploy application
+        run: docker compose up --build -d
+
+      - name: Verify deployment
+        run: |
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://localhost:5000/login
+
+      - name: Show deployment logs
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop deployment
+        if: always()
+        run: docker compose down -v
