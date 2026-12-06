@@ -216,4 +216,4 @@ def logout():
 # run
 if __name__ == "__main__":
     connect_db()
-    app.run(debug=True)
+    app.run(debug=True) 
