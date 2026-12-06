@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Looks</title>
+    <style>
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Designer Details</h1>
+{% if designer %}
+    <p><strong>Name:</strong> {{ designer[0] }} {{ designer[1] }}</p>
+    <p><strong>Birth Year:</strong> {{ designer[2] }}</p>
+    <p><strong>Year Started:</strong> {{ designer[3] }}</p>
+    <p><strong>Years Active:</strong> {{ designer[4] }}</p>
+{% else %}
+    <p>No designer information available.</p>
+{% endif %}
+<a href="/looks">Back to Looks</a>
+</body>
+</html>

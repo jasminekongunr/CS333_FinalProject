@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Looks</title>
+    <style>
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            margin: 20px;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .search-box {
+            margin-bottom: 25px;
+        }
+        .look-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 300px;
+        }
+         .look-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .add-btn {
+            padding: 6px 12px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Looks</h1>
+    <!-- navigation -->
+    <div class="nav">
+        <a href="/wishlist">View Wishlist</a> | <a href="/logout">Logout</a>
+    </div>
+    <!-- search -->
+    <form method="POST" action="/looks" class="search-box">
+        <input type="text" name="search" placeholder="Search looks..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+    <!-- displaying all looks -->
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% for look in looks %}
+        <div class="look-card">
+            <!-- image, designer, year, season, description -->
+            <img src="{{ url_for('static', filename=look[5]) }}" alt="Look Image"><br><br>
+            <strong>Designer:</strong>
+            <a href="/designer/{{ look[1] }}">{{ look[2] }}</a><br>
+            <strong>Year:</strong> {{ look[3] }}<br>
+            <strong>Season:</strong> {{ look[4] }}<br><br>
+            <strong>Top:</strong>
+            {{ look[6] }} ({{ look[7] }})<br>
+            <strong>Bottom:</strong>
+            {{ look[8] }} ({{ look[9] }})<br><br>
+            <!-- add look to wishlist -->
+            <form method="POST" action="/add_look">
+                <input type="hidden" name="looks_id" value="{{ look[0] }}">
+                <button type="submit">Add to Wishlist</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

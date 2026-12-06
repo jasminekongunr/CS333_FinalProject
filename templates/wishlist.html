@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Your Wishlist</title>
+    <style>
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            padding: 20px;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .look-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 300px;
+        }
+        .look-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .look-info {
+            margin-top: 10px;
+        }
+        .look-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- navigation -->
+    <div class="nav">
+        <h1>{{ session.username }}'s Wishlist</h1>
+        <a href="/looks">View Looks</a> | <a href="/logout">Logout</a>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% if looks %}
+            {% for look in looks %}
+                <div class="look-card">
+                    <!-- image, designer, year, season, description -->
+                    <img src="{{ url_for('static', filename=look[4]) }}" alt="Look Image">
+                    <div class="look-info">
+                        <p><strong>Designer:</strong> {{ look[1] }}</p>
+                        <p><strong>Year / Season:</strong> {{ look[2] }} / {{ look[3] }}</p>
+                        <p><strong>Top:</strong> {{ look[5] }} ({{ look[6] }})</p>
+                        <p><strong>Bottom:</strong> {{ look[7] }} ({{ look[8] }})</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Your wishlist is empty.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
