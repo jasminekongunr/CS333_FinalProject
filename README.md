@@ -205,8 +205,5 @@ without requiring a separately configured PostgreSQL installation.
 | Automated deployment verification | Completed |
 | Manual one-click workflow | Successful |
 
-## Author: Jasmine Kong
-
+## Author
 Jasmine Kong
-
-CS333 - Final Project
