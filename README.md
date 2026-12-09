@@ -50,32 +50,16 @@ information, and logging out.
 ### Running Unit Tests
 
 Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+- pip install -r requirements.txt
 
 Run the unit tests:
+- python -m unittest discover -s tests -v
 
-```bash
-python -m unittest discover -s tests -v
-```
-
-### Code Coverage
-
-Generate the unit test coverage report:
-
-```bash
-python -m coverage run --source=finalproject -m unittest discover -s tests -v
-python -m coverage report -m
-```
-
-### Unit Test Results
+### Code Coverage + Unit Test Results
 
 - Total unit tests: 15
 - Passed: 15
 - Failed: 0
-- Required coverage: 75%
 - Achieved coverage: 88%
 
 ## Integration Testing
@@ -100,27 +84,16 @@ Create a separate PostgreSQL database named `final_test` and
 initialize it using `database.sql`.
 
 Configure the database environment variables in your terminal:
-
-```bash
-export DB_NAME=final_test
-export DB_USER=postgres
-export DB_HOST=localhost
-export DB_PORT=5432
-export SECRET_KEY=test_key
-read -s -p "Database password: " DB_PASSWORD
-export DB_PASSWORD
-```
+- export DB_NAME=final_test
+- export DB_USER=postgres
+- export DB_HOST=localhost
+- export DB_PORT=5432
+- export SECRET_KEY=test_key
+- read -s -p "Database password: " DB_PASSWORD
+- export DB_PASSWORD
 
 Run the integration tests:
-
-```bash
-python -m unittest discover -s integration_tests -v
-```
-
-The integration tests must use the separate test database because
-they create and delete user and wishlist records during testing.
-The database host may need to be adjusted depending on the local
-PostgreSQL configuration.
+- python -m unittest discover -s integration_tests -v
 
 ### Integration Test Results
 
@@ -163,34 +136,6 @@ The workflow can also be triggered manually through GitHub Actions.
 
 This automatically tests, builds, deploys, and verifies the
 application in the GitHub Actions environment.
-
-## Local Deployment
-
-Docker and Docker Compose must be installed before deploying
-the application locally.
-
-Clone or download the repository and navigate to the project
-directory.
-
-Start the application and PostgreSQL database using:
-
-```bash
-docker compose up --build -d
-```
-
-Once the application has started, open:
-
-http://localhost:5000/login
-
-To stop the application, run:
-
-```bash
-docker compose down
-```
-
-The GitHub Actions deployment is temporary and is removed after
-verification. Docker Compose provides a repeatable local deployment
-without requiring a separately configured PostgreSQL installation.
 
 ## Final Results
 
