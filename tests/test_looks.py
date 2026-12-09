@@ -21,3 +21,6 @@ class TestLooks(BaseTest):
         )
         self.assertEqual(response.status_code, 200)
         self.cur.execute.assert_called_once()
+
+    def test_demo_failure(self):
+        self.assertEqual(1,2)
